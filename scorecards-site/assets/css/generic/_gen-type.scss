@@ -187,7 +187,8 @@ blockquote,
   display: block;
 }
 
-ol {
+ol,
+.prose ol {
   @extend %text--body-1;
   counter-reset: numbered-list;
   list-style: none;
@@ -205,6 +206,7 @@ ol {
       left: -30px;
       position: absolute;
       top: 0;
+      white-space: nowrap;
       width: 20px;
     }
   }

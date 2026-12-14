@@ -874,6 +874,20 @@
         <td class="error-cell {{#if alignment}}text-{{alignment}}{{/if}}" colspan="2">
           <div class="table-cell error-content">
             {{error}}
+            {{#if reportNotFound}}
+              <p>
+                Check the repository name{{#if commit}} and commit{{/if}} or
+                <a href="?">search for another repository</a>.
+              </p>
+              {{#if github}}
+                <p>
+                  Scorecard scans selected public GitHub repositories weekly.
+                  Maintainers can also use the
+                  <a href="https://github.com/ossf/scorecard-action#publishing-results">Scorecard Action</a>
+                  to publish results for their repository.
+                </p>
+              {{/if}}
+            {{/if}}
             {{#if params}}
               <ul>
                 {{#each params}}
@@ -1628,7 +1642,10 @@
             if (error.status === 404) {
               document.querySelector('#scorecard-content').innerHTML = template(
                 {
-                  error: 'The Scorecard report requested was not found',
+                  error: 'The requested Scorecard report was not found.',
+                  reportNotFound: true,
+                  commit: params.commit,
+                  github: platform.toLowerCase() === 'github.com',
                   alignment: 'center',
                 },
               )
